@@ -1,9 +1,12 @@
 package school.sptech.back_end_PI.repository;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
+import school.sptech.back_end_PI.entity.Aluno;
 import school.sptech.back_end_PI.entity.Professor;
 import school.sptech.back_end_PI.entity.Turma;
 
@@ -35,6 +38,9 @@ public interface ProfessorRepository extends JpaRepository<Professor, Long> {
     @Query(value = "SELECT * FROM professor WHERE id_professor = :id", nativeQuery = true)
     Optional<Professor> buscarPorIdIgnorandoFiltro(@Param("id") Long id);
 
+    @Query(value = "SELECT * FROM professor WHERE ativo = 0", nativeQuery = true)
+    List<Professor> buscarInativos();
+
     @Modifying
     @Query("UPDATE Professor p SET p.ativo = true WHERE p.id = :id")
     int reativarPorId(@Param("id") Long id);
@@ -48,6 +54,11 @@ public interface ProfessorRepository extends JpaRepository<Professor, Long> {
 
     @Query(value = "SELECT p.* FROM professor p WHERE p.id_professor = :id AND p.ativo = 1", nativeQuery = true)
     Optional<Professor> findByIdWithDisponivelHorarios(@Param("id") Long id);
+
+    @Query(value = "SELECT * FROM professor WHERE ativo = 0 AND (:nome IS NULL OR nome LIKE CONCAT('%', :nome, '%'))",
+            countQuery = "SELECT COUNT(*) FROM professor WHERE ativo = 0 AND (:nome IS NULL OR nome LIKE CONCAT('%', :nome, '%'))",
+            nativeQuery = true)
+    Page<Aluno> buscarInativos(@Param("nome") String nome, Pageable pageable);
 
     @Query(value = """
 

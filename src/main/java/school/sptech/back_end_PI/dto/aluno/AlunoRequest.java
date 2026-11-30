@@ -17,7 +17,7 @@ public class AlunoRequest {
     private String email;
 
     @NotBlank
-    @Size(max = 11)
+    @Size(min = 10, max = 11)
     private String telefone;
 
     @NotBlank
