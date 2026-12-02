@@ -73,7 +73,13 @@ public class ProfessorService {
     }
 
     public List<ProfessorResponse> findAll() {
-        return ProfessorMapper.toResponseList(professorRepository.findAll());
+        List<Professor> ativos = professorRepository.findAll();
+        List<Professor> inativos = professorRepository.buscarInativos();
+
+        List<Professor> todos = new java.util.ArrayList<>(ativos);
+        todos.addAll(inativos);
+
+        return ProfessorMapper.toResponseList(todos);
     }
 
     public List<ProfessorResponse> findProfessoresDisponiveis() {
