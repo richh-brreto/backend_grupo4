@@ -1,10 +1,13 @@
 package school.sptech.back_end_PI.entity;
 
+import school.sptech.back_end_PI.services.agenda.AgendaCacheListener;
+
 import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
 @Entity
+@EntityListeners(AgendaCacheListener.class) // invalida o cache da agenda semanal
 @Table(name = "aula")
 public class Aula {
 

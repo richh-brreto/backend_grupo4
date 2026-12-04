@@ -1,5 +1,7 @@
 package school.sptech.back_end_PI.entity;
 
+import school.sptech.back_end_PI.services.agenda.AgendaCacheListener;
+
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
@@ -7,6 +9,7 @@ import jakarta.validation.constraints.NotBlank;
 import java.util.List;
 
 @Entity
+@EntityListeners(AgendaCacheListener.class) // invalida o cache da agenda semanal
 public class Turma {
 
     @Id
