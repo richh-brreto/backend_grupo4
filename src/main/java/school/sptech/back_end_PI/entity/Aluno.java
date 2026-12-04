@@ -1,5 +1,7 @@
 package school.sptech.back_end_PI.entity;
 
+import school.sptech.back_end_PI.services.agenda.AgendaCacheListener;
+
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -13,6 +15,7 @@ import java.util.Collection;
 import java.util.List;
 
 @Entity
+@EntityListeners(AgendaCacheListener.class) // invalida o cache da agenda semanal
 @Table(name = "aluno")
 @SQLDelete(sql = "UPDATE aluno SET ativo = 0 WHERE id_aluno = ?")
 @SQLRestriction("ativo = 1") // Filtra automaticamente tirando os inativos dos findall/findbyid
