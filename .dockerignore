@@ -1,5 +1,6 @@
 # build output and VCS/IDE files
-target/
+target/*
+!target/*.jar
 .git
 .idea
 .vscode

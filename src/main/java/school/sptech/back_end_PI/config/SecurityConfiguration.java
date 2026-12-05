@@ -119,7 +119,13 @@ public class SecurityConfiguration {
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(
-                List.of("http://localhost:3000", "http://localhost:8005", "http://localhost:5173")
+                List.of(
+                        "http://localhost",
+                        "http://127.0.0.1",
+                        "http://localhost:3000",
+                        "http://localhost:8005",
+                        "http://localhost:5173"
+                )
         );
         configuration.setAllowedMethods(
                 List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS")
