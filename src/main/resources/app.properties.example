@@ -40,6 +40,9 @@ jwt.expiration=3600000
 jwt.issuer=${JWT_ISSUER:boost-api}
 jwt.audience=${JWT_AUDIENCE:boost-web}
 
+# CORS (separar múltiplas origens por vírgula). Em prod, defina a origem pública (ex: http://IP_ELASTICO).
+app.cors.allowed-origins=${CORS_ALLOWED_ORIGINS:http://localhost:5173,http://localhost:3000,http://localhost}
+
 # Gemini (relatórios com IA) — chave vem do .env / variável de ambiente GEMINI_API_KEY
 gemini.api.key=${GEMINI_API_KEY:}
 gemini.model=${GEMINI_MODEL:gemini-3.5-flash-lite}
